@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="/estils.css">
+{{> header}}
+<h1>{{title}}</h1>
+<ul>
+{{#each cities}}
+ <li>
+ <strong>{{name}}</strong>
+ ({{lookup ../countries country}}) —
+ {{population}}
+ {{#if coastal}}
+ <span class="badge">■ Costanera</span>
+ {{else}}
+ <span class="interior">Interior</span>
+ {{/if}}
+ {{#if (lte population ../limit)}}
+ <strong>Petita</strong>
+ {{else}}
+ Gran
+ {{/if}}
+ </li>
+{{/each}}
+</ul>
